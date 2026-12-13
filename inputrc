@@ -1,0 +1,3 @@
+# Installed as /etc/inputrc in HelenOS
+set enable-bracketed-paste off
+set bell-style none
