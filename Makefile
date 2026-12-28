@@ -52,7 +52,7 @@ musl-cross-make/Makefile $(PY_SRC)/configure:
 	git submodule update --init $(@D)
 
 $(NCURSES_TARBALL):
-	$(call download,$(GNU)/ncurses/$(@F))
+	$(call download,https://invisible-island.net/datafiles/release/ncurses.tar.gz)
 
 $(READLINE_TARBALL):
 	$(call download,$(GNU)/readline/$(@F))
@@ -91,7 +91,7 @@ $(STAMP)/python: $(STAMP)/readline | $(PY_SRC)/configure
 	cd $(PY_SRC) && \
 	    CC=$(MUSL_GCC) CFLAGS="-std=c11 -static -no-pie $(ARCH)" \
 	    LDFLAGS="-static -no-pie" LINKFORSHARED=" " \
-	    ./configure --without-threads --without-ensurepip --disable-shared \
+	    ./configure --without-ensurepip --disable-shared \
 	    --prefix=/ --libdir=/lib --bindir=/app \
 	    ac_cv_file__dev_ptmx=no ac_cv_file__dev_ptc=no \
 	    ac_cv_have_long_long_format=yes ac_cv_sizeof_pid_t=4
@@ -105,8 +105,7 @@ install: $(STAMP)/python
 	cp $(DIST)/app/python2.7 "$(HELENOS)/uspace/overlay/app"
 	cp -r $(DIST)/lib/python2.7 "$(HELENOS)/uspace/overlay/lib"
 	mkdir -p "$(HELENOS)/uspace/overlay$(TERMINFO_DIR)" "$(HELENOS)/uspace/overlay/etc"
-	$(NCURSES)/bin/tic -x -e dumb -o "$(HELENOS)/uspace/overlay$(TERMINFO_DIR)" \
-		$(BUILD)/ncurses-$(NCURSES_VERSION)/misc/terminfo.src
+	$(NCURSES)/bin/tic -x -o "$(HELENOS)/uspace/overlay$(TERMINFO_DIR)" lilo.ti
 	cp inputrc "$(HELENOS)/uspace/overlay/etc/inputrc"
 
 clean-python:
