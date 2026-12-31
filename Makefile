@@ -113,7 +113,6 @@ clean-python:
 	rm -f $(STAMP)/python
 
 clean: clean-python
-	$(MAKE) -C musl-cross-make clean
 	rm -rf $(BUILD) $(CURDIR)/dist $(MUSL_SRC)
 
 distclean: clean
